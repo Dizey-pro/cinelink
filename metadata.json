@@ -1,0 +1,5 @@
+{
+  "name": "CineLink",
+  "description": "A local media platform to browse movies on your PC and transfer them to connected devices via cable.",
+  "requestFramePermissions": []
+}

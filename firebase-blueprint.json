@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "Device": {
+      "title": "Device",
+      "description": "A connected device (e.g. PC or Tablet)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["desktop", "mobile"] },
+        "lastActive": { "type": "number" },
+        "sessionId": { "type": "string" }
+      },
+      "required": ["id", "name", "type", "lastActive", "sessionId"]
+    },
+    "Movie": {
+      "title": "Movie",
+      "description": "A media file added from PC",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "duration": { "type": "string" },
+        "type": { "type": "string", "enum": ["movie", "series", "music video"] },
+        "sessionId": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "seasons": { "type": "string" }
+      },
+      "required": ["id", "title", "type", "sessionId"]
+    },
+    "TransferRequest": {
+      "title": "TransferRequest",
+      "description": "A request to transfer files to a destination",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "movieIds": { "type": "array", "items": { "type": "string" } },
+        "destinationDeviceId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "transferring", "completed", "failed"] },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "sessionId", "movieIds", "destinationDeviceId", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/sessions/{sessionId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/Device" },
+      "description": "Devices connected to this session"
+    },
+    "/sessions/{sessionId}/movies/{movieId}": {
+      "schema": { "$ref": "#/entities/Movie" },
+      "description": "Movies available in this session"
+    },
+    "/sessions/{sessionId}/transfers/{transferId}": {
+      "schema": { "$ref": "#/entities/TransferRequest" },
+      "description": "Transfer requests in this session"
+    }
+  }
+}
